@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Sitequest</title>
+  <rect x="51" y="51" width="410" height="410" rx="88" fill="#ffffff" stroke="#d4d4d4" stroke-width="4"/>
+  <g fill="#000000">
+    <rect x="181" y="131" width="150" height="50"/>
+    <rect x="181" y="131" width="50" height="150"/>
+    <rect x="281" y="231" width="50" height="150"/>
+    <rect x="181" y="331" width="150" height="50"/>
+  </g>
+</svg>

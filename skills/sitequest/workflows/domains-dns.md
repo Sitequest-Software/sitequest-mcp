@@ -2,13 +2,14 @@
 
 ## New domain
 
-`domain_check` for availability and the gross price per year, then confirm with the user and
+`domain_check` for availability and the price per year, then confirm with the user and
 `domain_register`. Poll `order_get`. WHOIS privacy and DNSSEC are available per
 domain (`domain_set_whois_privacy`, `domain_set_dnssec`).
 
 ## Move a domain to Sitequest
 
-Needed before a domain can be linked to a webspace.
+Not needed to put a website on it: a webspace also links a domain that stays elsewhere
+(see [Website on a webspace](website.md)).
 
 1. At the current provider: unlock the domain and get the auth code (EPP code).
 2. `domain_transfer` with the auth code; confirm the price with the user first.
@@ -16,7 +17,9 @@ Needed before a domain can be linked to a webspace.
    old provider.
 4. When it is done, turn the transfer lock back on (`domain_set_transfer_lock`).
 
-Moving a domain away: `domain_get_authcode`, and disable DNSSEC before the nameservers change.
+Moving a domain away: unlock it with `domain_set_transfer_lock`, disable DNSSEC before the
+nameservers change, and get the auth code with `domain_get_authcode`. The code reaches the
+user through a one-time link; hand that link over as it is.
 
 ## DNS records
 
@@ -28,7 +31,8 @@ Moving a domain away: `domain_get_authcode`, and disable DNSSEC before the names
 
 ## Website and server
 
-- Webspace: `webspace_link_domain` sets the A record and SSL itself; do not add it by hand.
+- Webspace: `webspace_link_domain` sets the A record and SSL itself for a Sitequest domain;
+  do not add it by hand.
 - VPS: A record (and AAAA) to the server's addresses with `dns_add_record`.
 
 ## Mail records

@@ -4,9 +4,9 @@ For Docker, an app, a database, a VPN, a bot or anything that needs its own proc
 
 ## 1. Host and size
 
-`vps_get_pricing` lists the component prices per hostsystem and calculates the total for a
-configuration. The hostsystems (as of November 2026; the current list and processors are on
-https://site.quest/en/vps/):
+`vps_get_pricing` lists the hostsystems with their limits and, with a configuration,
+calculates its price. The hostsystems (as of November 2026; the current list and
+processors are on https://site.quest/en/vps/):
 
 | Hostsystem | Processor | Location |
 |---|---|---|
@@ -28,7 +28,7 @@ Choose with the user:
   services or Docker; L and XL for databases next to the app and busy sites. Cores, RAM
   and NVMe can be raised later without reinstalling (`vps_upgrade`).
 
-Show the gross price, get confirmation, `vps_create`, then poll `order_get`.
+Show the price, get confirmation, `vps_create`, then poll `order_get`.
 
 ## 2. First look
 
@@ -41,6 +41,12 @@ Run the setup with `vps_exec`. Follow the server's own defaults (own user per se
 systemd units, automatic security updates, secrets mode 600). For common apps there are
 tested guides to follow step by step: https://site.quest/en/docs/tutorials/
 (Docker, nginx, Let's Encrypt, WordPress, Nextcloud, n8n, WireGuard, CyberPanel).
+
+- The first line of every `vps_exec` answer names the user. Without `vps:root` it is the
+  connection's own `sq-` user: packages, systemd units and `/etc` are out of reach. Ask the
+  user to grant `vps:root` instead of working around it.
+- Installs and upgrades that take longer than 300 s run with `nohup` into a log file; poll
+  the log with later calls.
 
 ## 4. Firewall
 

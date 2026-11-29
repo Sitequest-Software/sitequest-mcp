@@ -2,8 +2,10 @@
 
 Sitequest publishes GitHub Actions that deploy over the REST API with an API key, no SSH
 keys to manage. Store the key as a repository secret (for example `SITEQUEST_API_KEY`);
-never write it into the workflow file. The key needs `webspace:exec` or `vps:exec` and
-should be limited to that one resource.
+never write it into the workflow file. The key needs `webspace:exec` or `vps:exec` (plus
+`vps:root` when the target directory or the service restart needs root) and should be
+limited to that one resource. Sign-in (OAuth) is for interactive clients; a CI pipeline
+always uses an API key.
 
 ## Webspace
 
