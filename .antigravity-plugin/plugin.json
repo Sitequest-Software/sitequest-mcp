@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "sitequest",
+  "displayName": "Sitequest Hosting",
+  "description": "Host websites, servers and domains in EU datacenters: set up WordPress, VPS services, DNS and GitHub deploys on Sitequest after one sign-in.",
+  "version": "1.2.0",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Sitequest",
+    "url": "https://site.quest"
+  },
+  "homepage": "https://site.quest/en/api-mcp/",
+  "repository": "https://github.com/Sitequest-Software/sitequest-mcp",
+  "license": "MIT",
+  "keywords": [
+    "hosting",
+    "vps",
+    "webhosting",
+    "wordpress",
+    "domains",
+    "dns",
+    "mcp",
+    "europe",
+    "deploy"
+  ],
+  "suggestedPrompts": [
+    "Set up WordPress on a Sitequest webspace with my domain and SSL",
+    "Show my Sitequest servers and how busy they are right now",
+    "Point my domain at my VPS and open the firewall for HTTPS"
+  ]
+}

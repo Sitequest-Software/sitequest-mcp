@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "sitequest",
   "displayName": "Sitequest Hosting",
-  "version": "1.1.0",
-  "description": "Run websites, servers and domains on Sitequest (EU hosting) from Claude: the Sitequest MCP server plus a skill with the workflows for webspaces, VPS, domains, DNS and GitHub deploys.",
+  "version": "1.2.0",
+  "description": "Run websites, servers and domains on Sitequest (EU hosting) from Claude: the Sitequest MCP server with sign-in (OAuth) plus a skill with the workflows for webspaces, VPS, domains, DNS and GitHub deploys.",
   "author": {
     "name": "Sitequest",
     "url": "https://site.quest"
@@ -22,16 +22,14 @@
     "europe",
     "deploy"
   ],
+  "icon": "./assets/logo.png",
   "documentationUrl": "https://site.quest/en/docs/api/mcp/",
   "privacyPolicyUrl": "https://site.quest/en/legal/privacy/",
   "termsOfServiceUrl": "https://site.quest/en/legal/terms/",
-  "userConfig": {
-    "api_key": {
-      "type": "string",
-      "title": "Sitequest API key",
-      "description": "Create one at https://site.quest/dashboard/api/ and give it only the scopes you want Claude to use. Stored in secure storage.",
-      "required": true,
-      "sensitive": true
+  "mcpServers": {
+    "sitequest": {
+      "type": "http",
+      "url": "https://site.quest/mcp"
     }
   }
 }

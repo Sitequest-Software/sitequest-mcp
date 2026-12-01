@@ -19,7 +19,8 @@ launch flags.
 ## Setup
 
 Follow [Service on a VPS](vps-service.md) for ordering, firewall and backups, with the
-game's guide for the install. Open exactly the ports the guide names.
+game's guide for the install. Open exactly the ports the guide names. The guides install
+packages and systemd units, which needs `vps:root`.
 
 ## Domain for players
 
