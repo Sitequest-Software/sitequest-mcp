@@ -60,12 +60,7 @@ If the plugin is installed as well, disable its server in `/mcp` so the tools ar
 The plugin brings the MCP server (sign-in with OAuth) and the `sitequest` skill.
 
 - **Marketplace** (once listed): open `antigravity://plugin/sitequest?marketplace=antigravity-plugins-partners`, or run `agy plugin install sitequest@antigravity-plugins-partners`.
-- **From this repository:**
-
-  ```bash
-  git clone https://github.com/Sitequest-Software/sitequest-mcp
-  agy plugin install ./sitequest-mcp
-  ```
+- **From this repository:** install it as a local plugin, as described in Antigravity's plugin documentation.
 
 On first use, sign in: open `/plugin` (CLI) or the Customizations panel (app), expand **sitequest** under Installed and choose **Sign in**.
 
