@@ -22,7 +22,7 @@
     "europe",
     "deploy"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://site.quest/en/docs/api/mcp/",
   "privacyPolicyUrl": "https://site.quest/en/legal/privacy/",
   "termsOfServiceUrl": "https://site.quest/en/legal/terms/",
