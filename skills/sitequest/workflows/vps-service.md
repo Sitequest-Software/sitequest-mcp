@@ -50,14 +50,19 @@ tested guides to follow step by step: https://site.quest/en/docs/tutorials/
 
 ## 4. Firewall
 
-`vps_get_firewall` first. Allow SSH (or RDP on Windows) and every port the service uses
-**before** enabling it with `vps_manage_firewall`. DDoS protection for layer 4 and 7 is
-included per IPv4 address.
+The firewall runs in the data center, in front of the server, and works without SSH.
+`vps_get_firewall` first. With `vps_manage_firewall`, add a rule for SSH (or RDP on Windows)
+and for every port the service uses **before** setting the inbound policy to DROP
+(action "set_policy"); until then every port no rule blocks is open. A firewall inside the server
+(ufw, firewalld, Windows Firewall) filters in addition and is managed there, e.g. with
+`vps_exec`. DDoS protection for layer 4 and 7 is included per IPv4 address.
 
 ## 5. Domain
 
 Point the domain at the server: `dns_add_record` with an A record to the IPv4 (and AAAA to
-the IPv6). For mail sent from the server, set the PTR record in the dashboard (reverse DNS).
+the IPv6). For mail sent from the server, set the PTR record in the dashboard (reverse DNS) and open
+the mail ports with `vps_set_mail_ports`: `service` to send through a mail service, `direct`
+for a server that delivers on port 25 itself (`vps_get` shows the current level).
 
 ## 6. Backups
 
