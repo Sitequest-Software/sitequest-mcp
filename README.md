@@ -187,9 +187,6 @@ The tools a client sees depend on the scopes of its connection. This list is che
 | `vps_power` | `vps:manage` | Start, stop or restart a VPS (stop and restart require `confirm`) |
 | `vps_mount_iso` | `vps:manage` | Mount or unmount an ISO image |
 | `vps_set_label` | `vps:manage` | Rename a VPS (display name only) |
-| `vps_get_ssh_security` | `vps:manage` | SSH security settings: password login, banner, key exchange, ciphers, OpenSSH version |
-| `vps_set_ssh_security` | `vps:manage` | Change SSH hardening: password login, banner, post-quantum key exchange, legacy ciphers and MACs |
-| `vps_update_openssh` | `vps:manage` | Install the latest OpenSSH with the OS package manager |
 | `vps_rescue_password_auth` | `vps:manage` | Rescue: re-enable password login through the hypervisor when SSH is unreachable |
 | `vps_list_ssh_keys` | `vps:manage` | List the SSH keys Sitequest manages for logging in to a VPS |
 | `vps_delete_ssh_key` | `vps:manage` | Delete an SSH key from a VPS (requires `confirm`) |
@@ -199,8 +196,9 @@ The tools a client sees depend on the scopes of its connection. This list is che
 | `vps_restore_backup` | `vps:manage` | Restore a backup (requires `confirm`) |
 | `vps_delete_backup` | `vps:manage` | Delete a backup for good and free its slot (requires `confirm`) |
 | `vps_set_backup_schedule` | `vps:manage` | Turn automatic backups on or off: daily or weekly, at which hour, how many are kept (requires `confirm`) |
-| `vps_get_firewall` | `vps:manage` | Read the host firewall: tool, active state, default policies and rules |
-| `vps_manage_firewall` | `vps:manage` | Add or remove rules, enable or disable the firewall |
+| `vps_get_firewall` | `vps:manage` | Read the firewall the data center runs in front of a VPS: inbound and outbound policy and the rules in order (works without SSH, on Windows too) |
+| `vps_manage_firewall` | `vps:manage` | Add, change, move or remove rules and set the inbound policy (ACCEPT or DROP) |
+| `vps_set_mail_ports` | `vps:manage` | Set whether a VPS may send mail: off, through a mail service, or directly on port 25 (requires `confirm`) |
 | `vps_exec` | `vps:exec` | Run a one-shot SSH command; answers `exit N · user` and the output |
 | `vps_write_file` | `vps:exec` | Write a whole file via SFTP (max 32 MB) |
 | `vps_rename` | `vps:exec` | Rename or move a file or directory |
