@@ -11,7 +11,7 @@ This repository holds the server listing, a **Claude Code plugin**, a **Google A
 - **SSH and files**: run commands, read and write files, manage SSH security on VPS and webspaces (jailed)
 - **Firewall and backups**: firewall rules, backups of VPS and webspaces, automatic backups on a schedule
 - **Domains and DNS**: register, transfer, DNS records, WHOIS privacy, DNSSEC
-- **Billing**: orders and upgrades are paid with the saved payment method, with an optional spending limit
+- **Billing**: connected apps put orders and upgrades in a cart and you pay in the browser; API keys charge the saved payment method, with an optional spending limit
 - **Sign-in or API key**: clients that support MCP authorization sign in with OAuth 2.1; scripts and CI use an API key
 - **Scoped access**: fine-grained permissions per tool category and per resource, for connected apps and API keys alike
 
@@ -59,7 +59,7 @@ If the plugin is installed as well, disable its server in `/mcp` so the tools ar
 
 The plugin brings the MCP server (sign-in with OAuth) and the `sitequest` skill.
 
-- **Marketplace** (once listed): open `antigravity://plugin/sitequest?marketplace=antigravity-plugins-partners`, or run `agy plugin install sitequest@antigravity-plugins-partners`.
+- **Marketplace** (once listed): open `antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/sitequest`, or run `agy plugin install sitequest@antigravity-plugins-partners`.
 - **From this repository:** install it as a local plugin, as described in Antigravity's plugin documentation.
 
 On first use, sign in: open `/plugin` (CLI) or the Customizations panel (app), expand **sitequest** under Installed and choose **Sign in**.
@@ -150,6 +150,20 @@ curl -s https://site.quest/mcp \
 
 Use `"method":"tools/list"` (without `params`) to see the tools your key can call.
 
+## Example workflows
+
+The `sitequest` skill of both plugins carries a step-by-step workflow for each of these. Ask in your own words, for example:
+
+| Ask | What happens | Workflow |
+|-----|--------------|----------|
+| "Set up WordPress on a Sitequest webspace with my domain and SSL" | Claims or picks a webspace, installs the CMS, links the domain and waits for the certificate | [`website.md`](skills/sitequest/workflows/website.md) |
+| "Run my Node app on a VPS behind HTTPS" | Checks the OS, sets up the service with its own user and a systemd unit, opens only the ports it needs | [`vps-service.md`](skills/sitequest/workflows/vps-service.md) |
+| "Set up a Minecraft server for five friends" | Picks a fitting VPS size, installs the game server and opens its port | [`game-server.md`](skills/sitequest/workflows/game-server.md) |
+| "Point my domain at my VPS" | Reads the zone, sets the records and tells you how long they take to spread | [`domains-dns.md`](skills/sitequest/workflows/domains-dns.md) |
+| "Deploy this GitHub repository to my webspace on every push" | Writes a GitHub Actions workflow with Sitequest's deploy action; you store an API key as a repository secret | [`deploy-github.md`](skills/sitequest/workflows/deploy-github.md) |
+
+Anything that costs money or deletes data is asked first.
+
 ## Endpoint
 
 | | |
@@ -163,6 +177,8 @@ Use `"method":"tools/list"` (without `params`) to see the tools your key can cal
 ## Available Tools
 
 The tools a client sees depend on the scopes of its connection. This list is checked against the server on every change.
+
+**Orders in connected apps.** Where a tool below says it charges the saved payment method, that holds for API keys. In an app you signed in to (Claude, Antigravity and others), `vps_create`, `vps_upgrade`, `webspace_create`, `webspace_upgrade`, `domain_register` and `domain_transfer` charge nothing: they put the item in a cart and answer with its price and a link where you sign in and pay.
 
 ### Pricing and availability (every connection)
 
