@@ -2,7 +2,7 @@
 
 A remote [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server for managing VPS servers, webspaces and domains on [Sitequest](https://site.quest), European hosting in Frankfurt (DE) and Eygelshoven (NL). AI assistants provision, monitor and configure infrastructure through natural language.
 
-This repository holds the server listing, a **Claude Code plugin**, a **Google Antigravity plugin** and the `sitequest` skill both plugins share.
+This repository holds the server listing, a **Claude Code plugin**, a **Google Antigravity plugin**, a **Cursor plugin** and the `sitequest` skill the plugins share.
 
 ## Features
 
@@ -79,6 +79,17 @@ On first use, sign in: open `/plugin` (CLI) or the Customizations panel (app), e
 }
 ```
 
+### Cursor: plugin
+
+The plugin brings the MCP server (sign-in with OAuth) and the `sitequest` skill. Its manifest is [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json).
+
+- **Marketplace** (once listed): install **Sitequest Hosting** from the marketplace in Cursor.
+- **From this repository:** copy or clone it to `~/.cursor/plugins/local/sitequest` and reload the window.
+
+On first use Cursor opens the Sitequest sign-in in your browser. No API key is needed.
+
+**Cursor with an API key:** see the `mcpServers` example under [Other clients](#other-clients).
+
 ### ChatGPT
 
 1. Turn on **Developer mode** under **Settings → Apps & Connectors → Advanced settings**.
@@ -152,7 +163,7 @@ Use `"method":"tools/list"` (without `params`) to see the tools your key can cal
 
 ## Example workflows
 
-The `sitequest` skill of both plugins carries a step-by-step workflow for each of these. Ask in your own words, for example:
+The `sitequest` skill of the plugins carries a step-by-step workflow for each of these. Ask in your own words, for example:
 
 | Ask | What happens | Workflow |
 |-----|--------------|----------|
