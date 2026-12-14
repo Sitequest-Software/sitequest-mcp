@@ -1,0 +1,28 @@
+{
+  "name": "sitequest",
+  "description": "Host websites, servers and domains in EU datacenters: set up WordPress, VPS services, DNS and GitHub deploys on Sitequest after one sign-in.",
+  "version": "1.2.0",
+  "author": {
+    "name": "Sitequest"
+  },
+  "homepage": "https://site.quest/en/api-mcp/",
+  "repository": "https://github.com/Sitequest-Software/sitequest-mcp",
+  "license": "MIT",
+  "keywords": [
+    "hosting",
+    "vps",
+    "webhosting",
+    "wordpress",
+    "domains",
+    "dns",
+    "mcp",
+    "europe",
+    "deploy"
+  ],
+  "logo": "assets/logo.png",
+  "mcpServers": {
+    "sitequest": {
+      "url": "https://site.quest/mcp"
+    }
+  }
+}
